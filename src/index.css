@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: #000000;
+    --foreground: #f4f4f5;
+    font-size: 16px;
+  }
+
+  :root.scale-normal {
+    font-size: 14px;
+  }
+
+  :root.scale-large {
+    font-size: 16px;
+  }
+
+  :root.scale-huge {
+    font-size: 18px;
+  }
+
+  body {
+    background-color: #000000;
+    color: #f4f4f5;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    overflow-x: hidden;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ======================================================================= */
+  /* THEME DEFINITIONS                                                       */
+  /* ======================================================================= */
+
+  /* OLED Pitch Black Theme (Default) */
+  body.theme-oled {
+    background-color: #000000;
+    color: #f4f4f5;
+  }
+
+  /* Deep Charcoal Dark Theme */
+  body.theme-dark {
+    background-color: #09090b !important;
+    color: #f4f4f5 !important;
+  }
+  body.theme-dark .bg-black {
+    background-color: #09090b !important;
+  }
+  body.theme-dark .bg-zinc-950 {
+    background-color: #121215 !important;
+  }
+  body.theme-dark .bg-zinc-900 {
+    background-color: #18181b !important;
+  }
+  body.theme-dark .border-zinc-900 {
+    border-color: #27272a !important;
+  }
+  body.theme-dark .border-zinc-800 {
+    border-color: #3f3f46 !important;
+  }
+
+  /* Clean Studio Light Theme */
+  body.theme-light {
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+  }
+  body.theme-light .bg-black,
+  body.theme-light .bg-black\/80,
+  body.theme-light header,
+  body.theme-light aside {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+  }
+  body.theme-light header button,
+  body.theme-light aside button {
+    background-color: #f8fafc !important;
+    color: #0f172a !important;
+    border-color: #e2e8f0 !important;
+  }
+  body.theme-light header button:hover,
+  body.theme-light aside button:hover {
+    background-color: #f1f5f9 !important;
+  }
+  body.theme-light main {
+    background-color: #f8fafc !important;
+  }
+  body.theme-light .bg-zinc-950,
+  body.theme-light .bg-zinc-950\/60,
+  body.theme-light .bg-zinc-900\/50,
+  body.theme-light .bg-zinc-900\/80 {
+    background-color: #ffffff !important;
+  }
+  body.theme-light .bg-zinc-900 {
+    background-color: #f1f5f9 !important;
+  }
+  body.theme-light .border-zinc-900,
+  body.theme-light .border-zinc-800,
+  body.theme-light .border-zinc-700 {
+    border-color: #e2e8f0 !important;
+  }
+  body.theme-light .text-zinc-100,
+  body.theme-light .text-zinc-200,
+  body.theme-light .text-zinc-300,
+  body.theme-light .text-white {
+    color: #0f172a !important;
+  }
+  body.theme-light .text-zinc-400 {
+    color: #475569 !important;
+  }
+  body.theme-light .text-zinc-500,
+  body.theme-light .text-zinc-600 {
+    color: #64748b !important;
+  }
+  body.theme-light .text-zinc-800 {
+    color: #cbd5e1 !important;
+  }
+  body.theme-light .text-zinc-950 {
+    color: #ffffff !important;
+  }
+  body.theme-light .bg-zinc-100 {
+    background-color: #0f172a !important;
+  }
+  body.theme-light input,
+  body.theme-light select,
+  body.theme-light textarea {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+  body.theme-light input::placeholder,
+  body.theme-light textarea::placeholder {
+    color: #94a3b8 !important;
+  }
+  body.theme-light table,
+  body.theme-light tr,
+  body.theme-light th,
+  body.theme-light td {
+    color: #0f172a !important;
+    border-color: #e2e8f0 !important;
+  }
+  body.theme-light tr.bg-zinc-900\/60,
+  body.theme-light tr:hover {
+    background-color: #f1f5f9 !important;
+  }
+  body.theme-light .divide-zinc-900 > * {
+    border-color: #e2e8f0 !important;
+  }
+  body.theme-light .bg-black\/85 {
+    background-color: rgba(15, 23, 42, 0.4) !important;
+  }
+
+  /* Custom clean scrollbars */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #3f3f46;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #52525b;
+  }
+}

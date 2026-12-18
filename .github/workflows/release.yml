@@ -1,0 +1,65 @@
+name: Release & Distributable Packaging
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version tag (e.g. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+      release_title:
+        description: 'Release Title'
+        required: false
+        default: '0xYTDownload Desktop Release'
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install Frontend Dependencies
+        run: npm ci
+
+      - name: Build Tauri Application & Bundles
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name || inputs.version }}
+          releaseName: '0xYTDownload ${{ github.ref_name || inputs.version }}'
+          releaseBody: |
+            ## 0xYTDownload Professional Media Workspace
+            
+            ### Features & Capabilities:
+            - High-DPI & 2K/4K Scaling Engine (100%, 125%, 150%)
+            - Themes: Monochrome OLED, Deep Charcoal Dark, Clean Studio Light
+            - 1080p, 4K UHD, 60fps & Lossless Audio Extraction with JavaScript Challenge Solver
+            - Local `cookies.txt` and private storage
+            - Native Windows Installer (MSI / EXE) & Portable binaries
+            
+            See assets below for installation.
+          releaseDraft: false
+          prerelease: false
